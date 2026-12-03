@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700">
+  <rect width="1400" height="700" fill="#d9d4ce"/>
+  <g id="sock" fill="#1b1b1b">
+    <path d="M0,0 h120 v330 q0,70 -60,95 l-150,60 q-60,20 -80,-30 q-15,-45 35,-70 l135,-60 z"/>
+    <rect x="0" y="0" width="120" height="40" fill="#2a2a2a"/>
+    <text x="60" y="190" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#f3f1ec" font-style="italic" transform="rotate(-90 60 190)">IGHT</text>
+  </g>
+  <use href="#sock" x="430" y="110"/>
+  <use href="#sock" x="620" y="110"/>
+  <use href="#sock" x="810" y="110"/>
+  <path d="M0,0 h120 v330 q0,70 -60,95 l-150,60 q-60,20 -80,-30 q-15,-45 35,-70 l135,-60 z" transform="translate(240,110)" fill="none"/>
+</svg>

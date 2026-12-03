@@ -1,0 +1,24 @@
+# Aufruf über XAMPP: http://localhost/REENGINEERINGIGHT/
+# XAMPP-PHP 8.2 kann kein Argon2id (A06). Apache reicht deshalb jede Anfrage an den Shop-Server
+# "php -S localhost:8000 -t public" weiter (siehe README). Dateien aus config/, database/, storage/
+# usw. liefert Apache nie selbst aus, denn der PHP-Server sieht nur den Ordner public/.
+Options -Indexes
+DirectoryIndex disabled
+
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Hinweisseite, falls der PHP-Server nicht läuft
+  RewriteRule ^hinweis\.php$ - [L]
+  RewriteRule ^(.*)$ http://localhost:8000/$1 [P,L]
+</IfModule>
+
+# Der Shop erzeugt damit Links mit dem Präfix /REENGINEERINGIGHT
+RequestHeader set X-Ight-Prefix "/REENGINEERINGIGHT"
+
+# PHP-Server nicht erreichbar -> Hinweis mit Startbefehl
+ErrorDocument 502 /REENGINEERINGIGHT/hinweis.php
+ErrorDocument 503 /REENGINEERINGIGHT/hinweis.php
