@@ -1,0 +1,6 @@
+# TLS-Reverse-Proxy für den Netzwerkbetrieb (A36/T14).
+# Zertifikate vorher mit mkcert erzeugen (siehe README). Port 80 wird automatisch auf 443 umgeleitet.
+ight.local, 192.168.1.50 {
+	tls docs/cert.pem docs/key.pem
+	reverse_proxy localhost:8000
+}

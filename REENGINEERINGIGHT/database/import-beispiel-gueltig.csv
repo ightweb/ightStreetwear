@@ -1,0 +1,5 @@
+product_sku;name;category;description;variant_sku;variant_label;price;stock;active;image
+IGHT-CA-001;Logo Cap;accessoires;Six-Panel-Cap mit gesticktem IGHT-Logo.;IGHT-CA-001-BLK;Schwarz;29,99;20;1;
+IGHT-CA-001;Logo Cap;accessoires;Six-Panel-Cap mit gesticktem IGHT-Logo.;IGHT-CA-001-SND;Sand;31,99;8;1;
+IGHT-TE-002;Stäffele Tee;tees;T-Shirt mit „Stäffele“-Print – Stuttgarter Treppen.;IGHT-TE-002-M;M;32,50;12;1;
+IGHT-TE-002;Stäffele Tee;tees;T-Shirt mit „Stäffele“-Print – Stuttgarter Treppen.;IGHT-TE-002-L;L;32,50;10;1;

@@ -1,0 +1,6 @@
+product_sku;name;category;description;variant_sku;variant_label;price;stock;active;image
+IGHT-CA-009;Bucket Hat;accessoires;Bucket Hat aus Canvas mit Logo.;IGHT-CA-009-OS;One Size;24,99;15;1;
+IGHT-CA-010;Kaputte Kategorie;huete;Kategorie gibt es nicht.;IGHT-CA-010-OS;One Size;19,99;5;1;
+IGHT-CA-011;Falscher Preis;accessoires;Preis ist keine Zahl.;IGHT-CA-011-OS;One Size;neunzehn;5;1;
+IGHT-CA-012;Negativer Bestand;accessoires;Bestand darf nicht negativ sein.;IGHT-CA-012-OS;One Size;19,99;-3;1;
+IGHT-CA-013;Doppelte Variante;accessoires;Variante doppelt in der Datei.;IGHT-CA-009-OS;One Size;19,99;5;1;

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700">
+  <rect width="1400" height="700" fill="#d9d4ce"/>
+  <g transform="translate(350,370)">
+    <path d="M-150,-250 L-60,-275 Q0,-235 60,-275 L150,-250 L250,-170 L200,-95 L150,-125 L150,260 L-150,260 L-150,-125 L-200,-95 L-250,-170 Z" fill="#f3f1ec" stroke="#c9c4bc" stroke-width="3"/>
+    <path d="M-60,-275 Q0,-235 60,-275" fill="none" stroke="#c9c4bc" stroke-width="10"/>
+    <text x="70" y="-150" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#111" font-style="italic">IGHT</text>
+  </g>
+  <g transform="translate(1050,370)">
+    <path d="M-150,-250 L-60,-275 Q0,-235 60,-275 L150,-250 L250,-170 L200,-95 L150,-125 L150,260 L-150,260 L-150,-125 L-200,-95 L-250,-170 Z" fill="#f3f1ec" stroke="#c9c4bc" stroke-width="3"/>
+    <text x="0" y="-60" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="64" fill="#111" font-style="italic">KÄSE</text>
+    <text x="0" y="20" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="64" fill="#111" font-style="italic">&amp; ÖL</text>
+    <text x="0" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="6" fill="#444">0711 · STUTTGART</text>
+  </g>
+</svg>

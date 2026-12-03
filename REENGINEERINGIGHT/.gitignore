@@ -1,0 +1,9 @@
+.devdb/
+vendor/
+config/config.php
+storage/mail/*.eml
+storage/logs/*.log
+.DS_Store
+.idea/
+*.zip
+docs/*.pem
