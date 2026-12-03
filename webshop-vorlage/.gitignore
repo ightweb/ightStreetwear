@@ -1,0 +1,9 @@
+# Keine Geheimnisse und keine erzeugten Dateien ins Git (A36)
+config/config.php
+vendor/
+storage/mail/*
+!storage/mail/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+.DS_Store
+*.zip

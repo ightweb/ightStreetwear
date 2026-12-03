@@ -1,0 +1,12 @@
+-- VORLAGE – hier steht noch kein Code.
+--
+-- Zuständig: Person 3 – Kasse, Bestellung & Admin
+-- Zweck: Tabellen für Gutscheine, Bestellungen, Retouren.
+--
+-- Was hier hinein muss:
+--   - coupons (code UNIQUE, prozent, mindestwert_cent, gueltig_bis, aktiv)
+--   - orders (bestellnummer UNIQUE, user_id, checkout_token, UNIQUE (user_id, checkout_token), status, alle Beträge in Cent, Lieferadresse, storniert_am, bestand_zurueckgebucht)
+--   - order_items (Snapshot: produktname, variante, einzelpreis_cent, menge, rabatt_prozent, rabatt_cent, summe_cent)
+--   - coupon_redemptions (coupon_id, user_id, order_id, UNIQUE (coupon_id, user_id))
+--   - returns (order_item_id, menge, status, anfrage_token UNIQUE, zurueckgebucht, erstattung_cent)
+--   - loyalty_points (Bonus: user_id, punkte, grund, referenz, UNIQUE (user_id, grund, referenz))

@@ -1,0 +1,12 @@
+-- VORLAGE – hier steht noch kein Code.
+--
+-- Zuständig: Person 1 – Basis, Konten & Sicherheit
+-- Zweck: Tabellen für Benutzer, Rollen, Sicherheit.
+--
+-- Was hier hinein muss:
+--   - roles (id, name) – Kunde, Admin
+--   - users (id, role_id, email UNIQUE, name, password_hash, totp_secret, totp_aktiv, letzter_totp_schritt, fehlversuche, gesperrt_bis, adresse …)
+--   - password_resets (user_id, token_hash UNIQUE, gueltig_bis, benutzt_am)
+--   - event_log (zeitpunkt, akteur, aktion, objekt, details – NIE Passwörter/Tokens)
+--   - online_sessions (Bonus: session_hash, user_id, zuletzt_gesehen)
+--   - Zeichensatz utf8mb4_unicode_ci, Engine InnoDB, Fremdschlüssel

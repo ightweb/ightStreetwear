@@ -1,0 +1,12 @@
+-- VORLAGE – hier steht noch kein Code.
+--
+-- Zuständig: Person 2 – Katalog, Warenkorb & Oberfläche
+-- Zweck: Tabellen für Katalog, Varianten, Warenkorb.
+--
+-- Was hier hinein muss:
+--   - categories (id, slug UNIQUE, name)
+--   - products (id, category_id → categories, sku UNIQUE, name, slug UNIQUE, beschreibung, bild, alt_text, aktiv)
+--   - product_variants (id, product_id → products, sku UNIQUE, bezeichnung, preis_cent, bestand UNSIGNED)
+--   - carts (id, user_id → users UNIQUE)
+--   - cart_items (cart_id, variant_id, menge – CHECK 1..99, UNIQUE (cart_id, variant_id))
+--   - wishlist_items (Bonus: user_id, product_id)

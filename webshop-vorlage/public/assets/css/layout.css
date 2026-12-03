@@ -1,0 +1,13 @@
+/*
+ * VORLAGE – hier steht noch kein Code.
+ *
+ * Zuständig: Person 2 – Katalog, Warenkorb & Oberfläche
+ * Zweck: Grund-Design für alle Seiten – wird ZUERST eingebunden.
+ *
+ * Was hier hinein muss:
+ *   - Farben, Schriften, Abstände als Variablen (Werte in docs/design.md)
+ *   - Grundelemente, Buttons, Raster, Container
+ *   - Header, Ticker, Navigation, Footer
+ *   - Barrierefreiheit: Skip-Link, Fokusrahmen, reduced-motion
+ *   - Breakpoints: 1100 px, 900 px, 600 px (getestet mit 375 / 768 / 1440)
+ */
