@@ -12,34 +12,70 @@ Layout und Bedienkonzept orientieren sich an großen Streetwear-Shops (Ankündig
 
 | Bereich | Technik |
 |---|---|
-| Backend | PHP 8.2+ (entwickelt mit 8.6), PDO mit Prepared Statements, keine Frameworks |
-| Datenbank | MySQL 8/9 oder MariaDB 10.6+ (InnoDB, utf8mb4) |
+| Backend | PHP 8.3+ mit Argon2id und Sodium (entwickelt mit 8.6), PDO mit Prepared Statements, keine Frameworks |
+| Datenbank | MySQL 8/9 oder MariaDB (InnoDB, utf8mb4); Windows: MariaDB aus XAMPP |
 | Frontend | HTML, CSS, Vanilla-JavaScript (keine Build-Tools) |
 | Bibliotheken | `chillerlan/php-qrcode` (QR-Code für 2FA) über Composer |
 | Sicherheit | Argon2id, TOTP (RFC 6238, eigene Implementierung), CSRF-Token, CSP, HttpOnly/SameSite-Cookies |
 | Tests | eigener Test-Runner `php tests/run.php` (28 Tests) |
 
-**Warum nicht das PHP von XAMPP?** Das mitgelieferte XAMPP-PHP 8.2.4 (macOS) hat **kein Argon2id und kein Sodium**. A06 verlangt aber `PASSWORD_ARGON2ID`. Deshalb liegt der Code zwar in `htdocs`, läuft aber mit einem aktuellen PHP (Homebrew) über `php -S localhost:8000`. Der XAMPP-Apache reicht `http://localhost/REENGINEERINGIGHT/` per `.htaccess` (mod_proxy) an diesen Server weiter. Der Shop ist also **unter beiden Adressen** erreichbar, solange `php -S` läuft. Läuft er nicht, zeigt Apache die Seite `hinweis.php` mit dem Startbefehl. Dateien außerhalb von `public/` (Konfiguration, Datenbank) werden nie ausgeliefert.
+**Argon2id-Pflicht (A06):** PHP muss `PASSWORD_ARGON2ID` und die Erweiterung `sodium` können. Prüfen mit
+`php -r "var_dump(in_array('argon2id', password_algos()), extension_loaded('sodium'));"` → zweimal `true`.
+Unter **Windows** kann das XAMPP-PHP das. Das XAMPP-PHP 8.2.4 für **macOS** kann es nicht, dort läuft der Shop mit dem PHP von Homebrew.
 
-## 2. Installation (frisches System, macOS)
+## 2. Installation
+
+Der Shop ist in beiden Fällen unter **http://localhost/REENGINEERINGIGHT/** erreichbar. Die `.htaccess` im Projektordner entscheidet:
+
+| Variante | Wann | Was Apache macht |
+|---|---|---|
+| **A – direkt** | XAMPP-PHP kann Argon2id (Windows, neuere XAMPP-Versionen) | liefert den Ordner `public/` direkt aus |
+| **B – Weiterleitung** | im Projektordner liegt eine Datei `.php-server` (Mac) | reicht jede Anfrage an `php -S localhost:8000` (Homebrew-PHP) weiter |
+
+In beiden Varianten sind `config/`, `src/`, `database/`, `vendor/` usw. von außen **nicht** erreichbar.
+
+### 2a. Windows (XAMPP 8.3 oder neuer)
+
+1. XAMPP für Windows mit **PHP 8.3+** von https://www.apachefriends.org installieren (nach `C:\xampp`).
+2. In `C:\xampp\php\php.ini` die Zeile `;extension=sodium` suchen und das `;` entfernen. Im XAMPP-Panel **Apache** und **MySQL** starten.
+3. Prüfen (Eingabeaufforderung):
+   ```
+   C:\xampp\php\php.exe -r "var_dump(in_array('argon2id', password_algos()), extension_loaded('sodium'));"
+   ```
+   → zweimal `true`.
+4. Composer installieren: https://getcomposer.org („Composer-Setup.exe“, als PHP `C:\xampp\php\php.exe` wählen).
+5. Projekt nach `C:\xampp\htdocs\REENGINEERINGIGHT` legen und dort:
+   ```
+   composer install
+   C:\xampp\php\php.exe bin\init-config.php
+   C:\xampp\php\php.exe bin\setup.php
+   ```
+   `init-config` trägt unter Windows automatisch den Datenbank-Port **3306** ein (MariaDB aus dem XAMPP-Panel, Benutzer `root`, kein Passwort).
+6. Öffnen: **http://localhost/REENGINEERINGIGHT/** – kein weiterer Befehl nötig.
+
+Tests: `C:\xampp\php\php.exe tests\run.php`
+
+### 2b. macOS (Homebrew-PHP)
 
 ```bash
-brew install php composer mysql      # PHP ≥ 8.2 mit Argon2id + Sodium, Composer, MySQL-Server
+brew install php composer mysql      # PHP mit Argon2id + Sodium, Composer, MySQL-Server
 cd /Applications/XAMPP/xamppfiles/htdocs/REENGINEERINGIGHT
 composer install                     # lädt vendor/ (QR-Code-Bibliothek)
 php bin/init-config.php              # erzeugt config/config.php mit zufälligem APP-Key
 bin/dev-db.sh start                  # eigene MySQL-Instanz auf 127.0.0.1:3307 (Daten in .devdb/)
 php bin/setup.php                    # Datenbank leeren, Schema anlegen, Seed einspielen
-php -S localhost:8000 -t public      # Shop starten
+touch .php-server                    # Variante B einschalten (nur einmal nötig)
+php -S localhost:8000 -t public      # Shop starten (Terminal offen lassen)
 ```
 
-Danach: **http://localhost/REENGINEERINGIGHT/** (über XAMPP-Apache) oder direkt **http://localhost:8000**
+Öffnen: **http://localhost/REENGINEERINGIGHT/** (XAMPP-Apache muss laufen) oder direkt **http://localhost:8000**.
+Läuft `php -S` nicht, zeigt Apache die Seite `hinweis.php` mit dem Startbefehl.
 
-Prüfen, ob PHP passt: `php -r 'var_dump(in_array("argon2id", password_algos()));'` → muss `true` ergeben.
+Nach einem Neustart des Macs: `bin/dev-db.sh start` und `php -S localhost:8000 -t public` erneut ausführen.
 
-**Alternative Datenbank (z. B. XAMPP-MariaDB):** In XAMPP „MySQL Database“ starten und in `config/config.php` `port => 3306`, `user => 'root'`, `pass => ''` eintragen. Danach `php bin/setup.php`.
+**Mac mit einer XAMPP-Version, die Argon2id kann:** Prüfbefehl oben mit `/Applications/XAMPP/xamppfiles/bin/php` ausführen. Bei zweimal `true` die Datei `.php-server` löschen. Dann gilt Variante A, und `php -S` wird nicht gebraucht. Die Datenbank kann dann auch die XAMPP-MariaDB sein (`port => 3306` in `config/config.php`, danach `php bin/setup.php`).
 
-**Windows/Linux:** PHP 8.2+ mit `pdo_mysql`, `sodium`, `mbstring` und Argon2id installieren, MySQL/MariaDB starten, Zugang in `config/config.php` eintragen. Die übrigen Schritte sind gleich.
+**Ordner umbenannt?** Der Name `REENGINEERINGIGHT` steht in der `.htaccess`, dort ebenfalls anpassen.
 
 ### Datenbank zurücksetzen (A03)
 ```bash

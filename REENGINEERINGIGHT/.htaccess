@@ -1,9 +1,18 @@
 # Aufruf über XAMPP: http://localhost/REENGINEERINGIGHT/
-# XAMPP-PHP 8.2 kann kein Argon2id (A06). Apache reicht deshalb jede Anfrage an den Shop-Server
-# "php -S localhost:8000 -t public" weiter (siehe README). Dateien aus config/, database/, storage/
-# usw. liefert Apache nie selbst aus, denn der PHP-Server sieht nur den Ordner public/.
+#
+# Variante A (Windows / XAMPP mit Argon2id):
+#   Apache liefert den Ordner public/ direkt aus. Andere Ordner (config/, src/, database/ …)
+#   sind von außen nicht erreichbar, weil jede Anfrage nach public/ umgeleitet wird.
+#
+# Variante B (Mac mit XAMPP-PHP ohne Argon2id):
+#   Liegt im Projektordner eine Datei ".php-server", reicht Apache jede Anfrage an
+#   "php -S localhost:8000 -t public" (Homebrew-PHP) weiter. Siehe README.
+#
+# Hinweis: Der Ordnername REENGINEERINGIGHT steht unten fest drin. Wer den Ordner umbenennt,
+# muss ihn hier ebenfalls ändern.
+
 Options -Indexes
-DirectoryIndex disabled
+DirectoryIndex index.php
 
 <IfModule !mod_rewrite.c>
   Require all denied
@@ -11,14 +20,24 @@ DirectoryIndex disabled
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Hinweisseite, falls der PHP-Server nicht läuft
+
+  # Hinweisseite (wird angezeigt, wenn der PHP-Server bei Variante B nicht läuft)
   RewriteRule ^hinweis\.php$ - [L]
+
+  # Variante B: Weiterleitung an den PHP-Server auf Port 8000
+  RewriteCond %{DOCUMENT_ROOT}/REENGINEERINGIGHT/.php-server -f
   RewriteRule ^(.*)$ http://localhost:8000/$1 [P,L]
+
+  # Variante A: alles aus public/ ausliefern
+  RewriteCond %{REQUEST_URI} !^/REENGINEERINGIGHT/public/
+  RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-# Der Shop erzeugt damit Links mit dem Präfix /REENGINEERINGIGHT
-RequestHeader set X-Ight-Prefix "/REENGINEERINGIGHT"
+# Damit erzeugt der Shop Links mit dem Präfix /REENGINEERINGIGHT
+<IfModule mod_headers.c>
+  RequestHeader set X-Ight-Prefix "/REENGINEERINGIGHT"
+</IfModule>
 
-# PHP-Server nicht erreichbar -> Hinweis mit Startbefehl
+# PHP-Server (Variante B) nicht erreichbar -> Hinweis mit Startbefehl
 ErrorDocument 502 /REENGINEERINGIGHT/hinweis.php
 ErrorDocument 503 /REENGINEERINGIGHT/hinweis.php
