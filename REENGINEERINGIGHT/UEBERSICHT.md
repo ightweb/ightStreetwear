@@ -1,7 +1,7 @@
 # Übersicht: Anforderungen → Umsetzung
 
 Status: ✅ umgesetzt und getestet · 🧪 durch automatisierten Test belegt · 👤 Aufgabe des Teams (kann keine KI erledigen)
-Verantwortlich: **P1** = Basis & Sicherheit · **P2** = Katalog, Warenkorb & Frontend · **P3** = Checkout & Admin (siehe [docs/PROJEKTPLAN.md](docs/PROJEKTPLAN.md))
+Verantwortlich: **P1** = Basis, Konten & Sicherheit · **P2** = Katalog, Warenkorb & Oberfläche · **P3** = Kasse, Bestellung & Admin (Checklisten: [docs/team/](docs/team/README.md))
 
 ## Schritt 1 · Projektstart und Datenbank (10 P)
 
@@ -68,14 +68,14 @@ Verantwortlich: **P1** = Basis & Sicherheit · **P2** = Katalog, Warenkorb & Fro
 | A31 | Status Neu → In Bearbeitung → Versendet, ungültige Sprünge abgewiesen | `OrderService::TRANSITIONS`, `admin/order.php` | 🧪 `testStatuswechselNurErlaubteUebergaenge` | P3 |
 | A32 | Storno bucht Bestand genau einmal zurück | `OrderService::cancel()` (bedingtes UPDATE) | 🧪 `testStornoBuchtBestandGenauEinmalZurueck` | P3 |
 | A32a | Retouren mit Menge/Status, einmalige Rückbuchung, doppelte Anfragen abgefangen | `ReturnService`, `request_token` UNIQUE | 🧪 `testRetoureBuchtBestandGenauEinmal` | P3 |
-| A33 | Ereignisprotokoll ohne Passwörter/Tokens | `AuditLog` (filtert sensible Schlüssel), `admin/log.php` | 🧪 Preisänderung wird protokolliert | P3 |
+| A33 | Ereignisprotokoll ohne Passwörter/Tokens | `AuditLog` (filtert sensible Schlüssel), `admin/log.php` | 🧪 Preisänderung wird protokolliert | P1 |
 | A33a | Reporting nach Zeitraum aus echten Bestellungen | `ReportService`, `admin/report.php` | 🧪 `testReportingZweiZeitraeumeMitStorno` | P3 |
 
 ## Schritt 7 · Sicherheit und Bedienbarkeit (8 P)
 
 | ID | Anforderung | Umsetzung | Nachweis | Wer |
 |---|---|---|---|---|
-| A34 | Responsive 375 / 768 / 1440 px | `app.css` (Breakpoints 1100/900/600, Tabellen werden auf dem Handy zu Karten) | im Browser geprüft: kein horizontaler Überlauf bei 375 px | P2 |
+| A34 | Responsive 375 / 768 / 1440 px | `app.css` (Breakpoints 1100/900/600, Tabellen werden auf dem Handy zu Karten) | im Browser geprüft: kein horizontaler Überlauf bei 375, 768 und 1440 px (Start, Shop, Produkt, Warenkorb, Kasse, Konto, Merkliste) | P2 |
 | A35 | Serverseitige Rechte, SQL-Parameter, Escaping, CSRF | `Database::run()`, `e()`, `Csrf::verifyRequest()` für jeden POST | 🧪 POST ohne CSRF → 419 | P1 |
 | A36 | HTTPS im Netzwerk, Cookies HttpOnly/SameSite/Secure, keine Secrets in Git/Logs | `bootstrap.php` (Umleitung, HSTS, Cookie-Parameter), `docs/Caddyfile.example` | 👤 T14 vorführen | P1 |
 | A36a | Transport (TLS) und Hashing (Argon2id) getrennt; kein JS-Hashing | Passwort geht im Klartext über HTTPS an PHP, dort Argon2id | Code erklären | P1 |

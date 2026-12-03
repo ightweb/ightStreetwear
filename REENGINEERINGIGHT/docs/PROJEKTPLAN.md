@@ -4,16 +4,19 @@ Team: 3 Personen. Die 110 Pflichtpunkte sind so verteilt, dass jede Person etwa 
 
 > **Wichtig:** Jede Person muss ihren Teil in der Präsentation selbst erklären können: warum die Lösung so gebaut ist, wie der zugehörige Test funktioniert und was passiert, wenn man etwas ändert. Vor der Abgabe sollte jede Person die Dateien der anderen einmal lesen.
 
-| | **Person 1: Basis & Sicherheit** | **Person 2: Katalog, Warenkorb & Frontend** | **Person 3: Checkout & Admin** |
+Die vollständige Aufteilung mit Anforderungstexten, Dateien, Checklisten und Tests je Person steht in **[docs/team/](team/README.md)**.
+
+| | **Person 1: Basis, Konten & Sicherheit** | **Person 2: Katalog, Warenkorb & Oberfläche** | **Person 3: Kasse, Bestellung & Admin** |
 |---|---|---|---|
 | Name | _eintragen_ | _eintragen_ | _eintragen_ |
-| Anforderungen | A01–A03, A05–A09a, A35, A36, A36a | A10–A19, A28, A29, A34, A37 | A20–A27, A30–A33a |
-| Punkte (ca.) | 10 + 18 + 5 = **33** | 12 + 16 + 3 + 3 = **34** | 25 + 8 = **33** |
-| Bonus | Zugänglichkeit (2 P, mit P2) | Merkliste (2 P) | Treuepunkte (4 P), Online-Anzeige (2 P) |
-| Ordner/Dateien | `database/`, `bin/`, `config/`, `src/bootstrap.php`, `src/helpers.php`, `src/Core/`, `src/Security/`, `public/login.php`, `register.php`, `2fa-setup.php`, `forgot.php`, `reset.php`, `logout.php`, `.htaccess` | `src/Services/Catalog.php`, `CartService.php`, `Pricing.php` (Mengenrabatt), `WishlistService.php`, `templates/`, `public/assets/` (CSS/JS), `index.php`, `shop.php`, `product.php`, `cart.php`, `api/cart.php`, `api/wishlist.php`, `account/` | `src/Services/OrderService.php`, `CouponService.php`, `CheckoutView.php`, `Mailer.php`, `ReturnService.php`, `ReportService.php`, `CsvImportService.php`, `AdminProductService.php`, `AuditLog.php`, `LoyaltyService.php`, `OnlineService.php`, `public/checkout.php`, `order-success.php`, `mailbox.php`, `api/quote.php`, `api/online.php`, `admin/` |
-| Tests | `tests/SecurityTest.php` (8) | `tests/PricingTest.php` (6) + Mengen-/Ausverkauft-Tests in `CheckoutTest` | übrige `CheckoutTest` (7) + `tests/AdminTest.php` (5) |
-| Manuelle Tests | T01, T10, T13, T14 | T02, T03, T05, T12, T15 | T04, T06, T07, T08, T09, T11, T16, T17, T18 |
-| Video-Abschnitt | Registrierung, 2FA-QR, Login mit Code | Suche, Varianten, Warenkorb, Mobilansicht | Kasse, Gutschein, Bestellung, Mail, Admin |
+| Anforderungen | A01–A03, A05–A09a, A33, A35, A36, A36a | A10–A19, A28, A29, A34, A37 | A20–A27, A30, A30a, A31, A32, A32a, A33a |
+| Punkte (ca.) | **31,4** | **33,4** | **31,7** |
+| Bonus | Online-Anzeige (2), Zugänglichkeit (2) | Merkliste (2) | Treuepunkte (4) |
+| Mit Bonus | ≈ 35,4 | ≈ 35,4 | ≈ 35,7 |
+| Manuelle Tests | T01, T10, T13, T14, T09\*, T18\* | T02, T03, T04\*, T05, T12, T15 | T06, T07, T08, T11, T16, T17 |
+| Checkliste | [PERSON-1](team/PERSON-1-Basis-Konten-Sicherheit.md) | [PERSON-2](team/PERSON-2-Katalog-Warenkorb-Oberflaeche.md) | [PERSON-3](team/PERSON-3-Kasse-Bestellung-Admin.md) |
+
+A04 (Planung) und Schritt 8 (Tests, KI-Protokoll, Video, Abgabe) machen alle gemeinsam, jede Person für ihren Bereich. \* = Gegenprüfung eines Bereichs, den eine andere Person gebaut hat.
 
 ## Umsetzungsschritte
 
@@ -21,8 +24,8 @@ Team: 3 Personen. Die 110 Pflichtpunkte sind so verteilt, dass jede Person etwa 
 |---|---|---|---|
 | 1 | Schema, Seed, Setup-Skript, Konfiguration | Layout/Design-Referenz, Header/Footer, CSS-Grundlage | Preis- und Versandregeln klären, Bestellablauf skizzieren |
 | 2 | Registrierung, Login, Argon2id, Rollen | Katalog, Suche, Filter, Produktseite, Varianten | Gutscheine, Kasse, Versandarten |
-| 3 | 2FA (TOTP, QR, Versuchslimit), Passwort-Reset | Warenkorb in DB, Mengenrabatt, Badge per JS | Bestellung in Transaktion, Idempotenz, Bestätigungs-Mail |
-| 4 | CSRF, Header, HTTPS, Zugriffstests | Mein Konto, Noch einmal kaufen, Responsive, Barrierefreiheit | Admin: Produkte, Status, Storno, Retouren, CSV, Reporting, Protokoll |
+| 3 | 2FA (TOTP, QR, Versuchslimit), Passwort-Reset, Mailer | Warenkorb in DB, Mengenrabatt, Badge per JS | Bestellung in Transaktion, Idempotenz, Bestätigungs-Mail |
+| 4 | CSRF, Header, HTTPS, Ereignisprotokoll, Zugriffstests | Mein Konto, Noch einmal kaufen, Responsive, Barrierefreiheit | Admin: Produkte, Status, Storno, Retouren, CSV, Reporting |
 | 5 | **gemeinsam:** Tests vervollständigen, Testliste T01–T18 durchführen, KI-Protokoll, Video, ZIP | | |
 
 Schnittstellen zwischen den Personen:

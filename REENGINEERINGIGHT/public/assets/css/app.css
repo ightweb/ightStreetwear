@@ -325,6 +325,8 @@ main:focus { outline: none; }
 .line-item__img.is-duo { object-position: 0% 50%; }
 .qty-form { display: flex; gap: 6px; align-items: center; }
 .qty-form .qty-input { width: 72px; min-height: 38px; }
+.cart-table td[data-f] { white-space: nowrap; }
+.wish-add { display: grid; gap: 8px; margin-top: 8px; }
 tr.is-problem td { background: #fff5f4; }
 .summary { background: var(--paper); padding: 24px; position: sticky; top: 140px; }
 .summary__title { font-size: 14px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
@@ -407,6 +409,9 @@ tr.is-problem td { background: #fff5f4; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .grid, .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .carousel { grid-auto-columns: calc((100% - 12px) / 2.3); }
+  /* Tablet (768 px): Warenkorb-Tabelle mit 7 Spalten passt sonst nicht ganz in die Breite */
+  .cart-table th, .cart-table td { padding: 10px 5px; }
+  .qty-form .qty-input { width: 58px; }
 }
 
 /* ------------------------------------------------------------------ Responsive: Smartphone (≤ 600 px, getestet mit 375 px) */
