@@ -24,7 +24,9 @@ require __DIR__ . '/helpers.php';
 // A06: Die PHP-Installation muss Argon2id unterstützen (XAMPP-PHP 8.2 auf macOS tut das nicht).
 if (!in_array('argon2id', password_algos(), true) || !extension_loaded('sodium')) {
     http_response_code(500);
-    exit('Diese PHP-Installation (' . PHP_VERSION . ') unterstützt Argon2id oder Sodium nicht. Bitte PHP ≥ 8.2 mit Argon2id verwenden (siehe README).');
+    exit('Diese PHP-Installation (' . PHP_VERSION . ') unterstützt Argon2id oder Sodium nicht (A06). '
+        . 'Windows: in php.ini "extension=sodium" aktivieren und Apache neu starten. '
+        . 'Mac: Homebrew-PHP verwenden und im Projektordner die Datei .php-server anlegen. Details in der README.');
 }
 
 $configFile = BASE_PATH . '/config/config.php';
@@ -48,8 +50,16 @@ if (PHP_SAPI === 'cli') {
 }
 
 // ---------------------------------------------------------------- Aufruf über XAMPP-Apache
-// Die .htaccess im Projektordner leitet http://localhost/REENGINEERINGIGHT/... an diesen Server weiter
-// und sendet das Pfad-Präfix mit. Dann bekommen alle Links dieses Präfix.
+// Variante A (Windows): Apache liefert public/ direkt aus. Das Pfad-Präfix steht dann im Skriptpfad,
+// z. B. "/REENGINEERINGIGHT/public/shop.php" -> Links beginnen mit "/REENGINEERINGIGHT".
+$script = $_SERVER['SCRIPT_NAME'] ?? '';
+$publicPos = strrpos($script, '/public/');
+if (Config::get('app.base_url', '') === '' && $publicPos !== false) {
+    Config::set('app.base_url', substr($script, 0, $publicPos));
+}
+
+// Variante B (Mac): Die .htaccess reicht http://localhost/REENGINEERINGIGHT/... an "php -S" weiter
+// und sendet das Pfad-Präfix im Header X-Ight-Prefix mit.
 $prefix = $_SERVER['HTTP_X_IGHT_PREFIX'] ?? '';
 $fromLocalProxy = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
 if ($fromLocalProxy && preg_match('#^/[A-Za-z0-9_-]+$#', $prefix)) {
@@ -69,7 +79,13 @@ ini_set('error_log', BASE_PATH . '/storage/logs/php-error.log');
 // Über Netzwerk/Internet nur HTTPS; localhost darf zur Entwicklung HTTP nutzen.
 if (!is_https() && (Config::get('app.force_https') || !is_localhost())) {
     $host = preg_replace('/[^A-Za-z0-9.\-:\[\]]/', '', $_SERVER['HTTP_HOST'] ?? '');
-    header('Location: https://' . $host . url($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+    // Bei Variante B fehlt das Präfix in REQUEST_URI, bei Variante A ist es schon enthalten
+    $path = $_SERVER['REQUEST_URI'] ?? '/';
+    $base = rtrim((string)Config::get('app.base_url', ''), '/');
+    if ($base !== '' && !str_starts_with($path, $base . '/')) {
+        $path = $base . $path;
+    }
+    header('Location: https://' . $host . $path, true, 301);
     exit;
 }
 

@@ -8,7 +8,7 @@ return [
     'app' => [
         'name'        => 'IGHT',
         'env'         => 'dev',            // 'dev' = Test-Mailbox sichtbar, Fehlerausgabe; 'prod' = Produktion
-        'base_url'    => '',               // z. B. '/REENGINEERINGIGHT/public' bei XAMPP-Unterordner
+        'base_url'    => '',               // leer lassen: wird bei XAMPP automatisch erkannt (/REENGINEERINGIGHT)
         // 32 Byte, base64 – verschlüsselt die TOTP-Secrets in der Datenbank. Wird von init-config erzeugt.
         'key'         => 'CHANGE_ME',
         // true = jede Anfrage ohne TLS wird auf https:// umgeleitet (Netzwerk-/Internetbetrieb, A36).
@@ -19,7 +19,7 @@ return [
     ],
     'db' => [
         'host'    => '127.0.0.1',
-        'port'    => 3307,                 // bin/dev-db.sh startet eine eigene MySQL-Instanz auf 3307
+        'port'    => 3307,                 // Mac: bin/dev-db.sh (Port 3307) · Windows: XAMPP-MariaDB (Port 3306)
         'name'    => 'ight_shop',
         'user'    => 'root',
         'pass'    => '',
